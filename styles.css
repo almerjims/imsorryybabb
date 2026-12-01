@@ -1,0 +1,541 @@
+:root {
+  --desk-bg-inner: #f1e7d8;
+  --desk-bg-outer: #d3c0a8;
+  --desk-ink: #35241d;
+  --desk-muted: #6b5446;
+  --ui-surface: rgba(252, 248, 240, 0.9);
+  --ui-border: rgba(132, 100, 68, 0.24);
+
+  --paper-bg: #fcf8f0;
+  --paper-edge: #e5d8c3;
+  --paper-rule: rgba(136, 108, 80, 0.14);
+  --ink-color: #36231e;
+  --ink-soft: rgba(54, 35, 30, 0.64);
+
+  --wax-primary: #8f2432;
+  --wax-highlight: #b84250;
+  --wax-deep: #541019;
+
+  --font-hand: 'Caveat', cursive;
+  --hand-size-scale: 1.04;
+  --hand-line-height: 1.68;
+}
+
+body.theme-candlelight {
+  --desk-bg-inner: #2e221b;
+  --desk-bg-outer: #140e0b;
+  --desk-ink: #f6ece0;
+  --desk-muted: #cbb6a1;
+  --ui-surface: rgba(44, 32, 25, 0.92);
+  --ui-border: rgba(224, 192, 151, 0.22);
+}
+
+/* Paper stocks */
+[data-paper="cotton"] {
+  --paper-bg: #fcf8f0;
+  --paper-edge: #e5d8c3;
+  --paper-rule: rgba(136, 108, 80, 0.14);
+}
+[data-paper="rosewater"] {
+  --paper-bg: #fdf5f4;
+  --paper-edge: #ebd6d4;
+  --paper-rule: rgba(165, 112, 118, 0.14);
+}
+[data-paper="herbarium"] {
+  --paper-bg: #f5f7f0;
+  --paper-edge: #d8e0cf;
+  --paper-rule: rgba(102, 124, 96, 0.14);
+}
+[data-paper="parchment"] {
+  --paper-bg: #f8eedb;
+  --paper-edge: #e2cfa9;
+  --paper-rule: rgba(140, 104, 62, 0.17);
+}
+
+/* Fountain pen inks */
+[data-ink="walnut"] {
+  --ink-color: #36231e;
+  --ink-soft: rgba(54, 35, 30, 0.64);
+}
+[data-ink="claret"] {
+  --ink-color: #5e1d2b;
+  --ink-soft: rgba(94, 29, 43, 0.64);
+}
+[data-ink="midnight"] {
+  --ink-color: #1d2c3f;
+  --ink-soft: rgba(29, 44, 63, 0.64);
+}
+[data-ink="cypress"] {
+  --ink-color: #213a2a;
+  --ink-soft: rgba(33, 58, 42, 0.64);
+}
+
+/* Handwriting font presets — tuned with airy, uncrowded line spacing */
+[data-font="caveat"] {
+  --font-hand: 'Caveat', cursive;
+  --hand-size-scale: 1.05;
+  --hand-line-height: 1.66;
+}
+[data-font="aurore"] {
+  --font-hand: 'La Belle Aurore', cursive;
+  --hand-size-scale: 0.94;
+  --hand-line-height: 1.78;
+}
+[data-font="kalam"] {
+  --font-hand: 'Kalam', cursive;
+  --hand-size-scale: 0.88;
+  --hand-line-height: 1.78;
+}
+[data-font="mali"] {
+  --font-hand: 'Mali', cursive;
+  --hand-size-scale: 0.85;
+  --hand-line-height: 1.84;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  color: var(--desk-ink);
+  background: radial-gradient(circle at 48% 32%, var(--desk-bg-inner) 0%, var(--desk-bg-outer) 100%);
+  transition: background 0.45s ease, color 0.3s ease;
+}
+
+.serif-display {
+  font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
+}
+
+/* Antique desk sunlit botanical leaf shadow + raw linen texture */
+.desk-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse at 16% 14%, rgba(255, 247, 230, 0.62) 0%, transparent 48%),
+    radial-gradient(ellipse at 86% 18%, rgba(168, 134, 96, 0.16) 0%, transparent 44%),
+    radial-gradient(ellipse at 82% 86%, rgba(132, 96, 66, 0.22) 0%, transparent 52%),
+    repeating-linear-gradient(0deg, rgba(110, 82, 54, 0.02) 0px, rgba(110, 82, 54, 0.02) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(110, 82, 54, 0.02) 0px, rgba(110, 82, 54, 0.02) 1px, transparent 1px, transparent 4px);
+}
+
+body.theme-candlelight .desk-atmosphere {
+  background-image:
+    radial-gradient(circle at 50% 38%, rgba(255, 190, 112, 0.16) 0%, transparent 56%),
+    radial-gradient(circle at 18% 18%, rgba(255, 160, 86, 0.09) 0%, transparent 42%);
+}
+
+:focus-visible {
+  outline: 3px solid #a63a48;
+  outline-offset: 3px;
+}
+
+.stationery-pill {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 8px 26px rgba(48, 32, 20, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.55) inset;
+}
+
+/* ==========================================
+   STAGE 1: BOTANICAL & GOLD-FLECKED WAX ENVELOPE
+   ========================================== */
+.envelope-scene {
+  perspective: 1600px;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(92vw, 540px);
+  aspect-ratio: 1.48 / 1;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(165deg, #f5ecdc 0%, #e7d8bf 100%);
+  border: 1px solid rgba(145, 114, 78, 0.34);
+  box-shadow:
+    0 28px 54px -14px rgba(42, 27, 16, 0.3),
+    0 8px 20px -6px rgba(42, 27, 16, 0.15),
+    0 1px 0 rgba(255, 255, 255, 0.72) inset;
+  overflow: hidden;
+}
+
+.envelope-lining {
+  position: absolute;
+  inset: 7px;
+  border-radius: 5px;
+  background-color: #faf4e8;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(156, 114, 128, 0.18) 2px, transparent 2.5px),
+    radial-gradient(circle at 68% 36%, rgba(122, 146, 108, 0.2) 2.2px, transparent 3px),
+    radial-gradient(circle at 42% 72%, rgba(198, 156, 78, 0.18) 1.8px, transparent 2.5px);
+  background-size: 32px 32px, 38px 38px, 28px 28px;
+  border: 1px solid rgba(198, 157, 76, 0.35);
+}
+
+.envelope-letter-preview {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  bottom: 8%;
+  background: var(--paper-bg);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(46, 31, 18, 0.14);
+  border: 1px solid var(--paper-edge);
+  padding: 18px 22px;
+  z-index: 2;
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.envelope-pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #ebdcc3 0%, #f5ecdc 70%);
+  clip-path: polygon(0 100%, 0 23%, 50% 64%, 100% 23%, 100% 100%);
+}
+
+.envelope-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #e4d2b4 0%, #f2e6d1 100%);
+  clip-path: polygon(0 100%, 50% 53%, 100% 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 62%;
+  z-index: 4;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.envelope-flap-shape {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #f7efe0 0%, #e4d1b3 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 94%);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  filter: drop-shadow(0 7px 9px rgba(52, 34, 18, 0.16));
+}
+
+/* Gold-Flecked Vintage Claret Wax Seal */
+.wax-seal-btn {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  width: 82px;
+  height: 82px;
+  border-radius: 53% 47% 51% 49% / 48% 52% 48% 52%;
+  border: none;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 26% 28%, rgba(244, 216, 152, 0.85) 1px, transparent 2px),
+    radial-gradient(circle at 72% 24%, rgba(235, 198, 120, 0.78) 1.3px, transparent 2.4px),
+    radial-gradient(circle at 68% 74%, rgba(244, 216, 152, 0.8) 1.1px, transparent 2.2px),
+    radial-gradient(circle at 32% 70%, rgba(232, 190, 108, 0.65) 1px, transparent 2px),
+    radial-gradient(circle at 54% 38%, rgba(248, 224, 166, 0.7) 0.9px, transparent 1.8px),
+    radial-gradient(circle at 34% 28%, var(--wax-highlight) 0%, var(--wax-primary) 52%, var(--wax-deep) 100%);
+  box-shadow:
+    0 10px 22px rgba(64, 12, 20, 0.42),
+    0 2px 5px rgba(255, 220, 205, 0.36) inset,
+    0 -4px 8px rgba(42, 6, 10, 0.62) inset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f3d999;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+}
+
+.wax-seal-btn::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 210, 144, 0.52);
+  box-shadow:
+    0 2px 4px rgba(45, 6, 10, 0.55) inset,
+    0 1px 1px rgba(255, 232, 185, 0.3);
+}
+
+.wax-seal-btn:hover {
+  transform: translate(-50%, -50%) scale(1.07) rotate(-3deg);
+  box-shadow:
+    0 14px 26px rgba(64, 12, 20, 0.48),
+    0 2px 6px rgba(255, 228, 195, 0.44) inset,
+    0 -4px 8px rgba(42, 6, 10, 0.62) inset;
+}
+
+.wax-seal-btn:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.postage-stamp {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 5;
+  width: 68px;
+  height: 82px;
+  padding: 6px;
+  background: #fdf9f0;
+  border: 2px dotted rgba(145, 114, 80, 0.52);
+  border-radius: 2px;
+  box-shadow: 0 3px 9px rgba(52, 34, 18, 0.14);
+  transform: rotate(3.5deg);
+}
+
+/* ==========================================
+   STAGE 2: SPACIOUS TWO-SIDED DECKLED COTTON LETTER
+   ========================================== */
+.letter-perspective {
+  perspective: 2000px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.letter-tilt-rig {
+  width: min(94vw, 620px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.letter-flip-card {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+/* Handmade Deckled Cotton Sheet — tall, spacious proportions */
+.letter-face {
+  width: 100%;
+  min-height: 700px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--paper-bg);
+  border: 1px solid var(--paper-edge);
+  border-radius: 3px;
+  box-shadow:
+    0 30px 64px -16px rgba(34, 22, 12, 0.3),
+    0 10px 22px -8px rgba(34, 22, 12, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.72) inset,
+    0 0 38px rgba(168, 132, 88, 0.11) inset;
+  position: relative;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Handmade cotton fiber inclusions + gold leaf dust + subtle tri-fold creases */
+.letter-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(circle at 14% 22%, rgba(198, 157, 76, 0.3) 1px, transparent 2px),
+    radial-gradient(circle at 82% 38%, rgba(145, 118, 86, 0.2) 1.2px, transparent 2.2px),
+    radial-gradient(circle at 28% 76%, rgba(198, 157, 76, 0.26) 1.1px, transparent 2px),
+    radial-gradient(circle at 74% 84%, rgba(156, 114, 120, 0.18) 1.2px, transparent 2.2px),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 33.1%,
+      rgba(122, 92, 60, 0.055) 33.3%,
+      rgba(255, 255, 255, 0.58) 33.5%,
+      transparent 33.8%,
+      transparent 66.4%,
+      rgba(122, 92, 60, 0.05) 66.6%,
+      rgba(255, 255, 255, 0.54) 66.8%,
+      transparent 67.1%
+    ),
+    radial-gradient(rgba(130, 98, 65, 0.04) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 16px 16px;
+}
+
+.deckle-border {
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  z-index: 1;
+  border: 1px solid rgba(196, 162, 108, 0.2);
+  border-radius: 2px;
+}
+
+/* Optional faint antique ledger lines on BOTH Front & Back writing areas */
+.letter-ruled .handwriting-area {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent calc(var(--line-step, 38px) - 1px),
+    var(--paper-rule) calc(var(--line-step, 38px) - 1px),
+    var(--paper-rule) var(--line-step, 38px)
+  );
+  background-position: 0 8px;
+}
+
+/* Strict 3D Backface Visibility + Hit-Test Protection */
+.letter-front {
+  transform: rotateY(0deg) translateZ(1px);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.letter-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(1px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.letter-flip-card.is-back-active .letter-front {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.letter-flip-card.is-back-active .letter-back {
+  position: relative;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Handwritten Typography — relaxed, uncrowded rhythm */
+.handwritten {
+  font-family: var(--font-hand);
+  color: var(--ink-color);
+  line-height: var(--hand-line-height, 1.68);
+  letter-spacing: 0.015em;
+  transition: color 0.3s ease;
+}
+
+.handwritten-body {
+  font-size: calc(1.34rem * var(--hand-size-scale, 1));
+  --line-step: 38px;
+}
+
+@media (max-width: 640px) {
+  .letter-face {
+    min-height: 620px;
+  }
+  .handwritten-body {
+    font-size: calc(1.2rem * var(--hand-size-scale, 1));
+    --line-step: 34px;
+  }
+}
+
+.handwritten-p-1 { transform: rotate(-0.2deg); }
+.handwritten-p-2 { transform: rotate(0.18deg); }
+.handwritten-p-3 { transform: rotate(-0.14deg); }
+
+.nervous-strike {
+  position: relative;
+  display: inline-block;
+  color: var(--ink-soft);
+}
+.nervous-strike::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -4px;
+  top: 53%;
+  height: 1.8px;
+  background: var(--ink-color);
+  opacity: 0.7;
+  border-radius: 99px;
+  transform: rotate(-1.4deg);
+}
+
+/* Translucent Vellum Herbarium Tape */
+.vellum-tape {
+  position: absolute;
+  width: 112px;
+  height: 26px;
+  z-index: 6;
+  background:
+    linear-gradient(90deg, rgba(255, 252, 242, 0.45), rgba(238, 224, 196, 0.72), rgba(255, 252, 242, 0.45));
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(168, 140, 102, 0.2);
+  box-shadow: 0 2px 5px rgba(52, 36, 20, 0.07);
+  backdrop-filter: blur(1.5px);
+  clip-path: polygon(
+    2% 0%, 98% 2%, 100% 22%, 97% 44%, 100% 68%, 98% 88%, 100% 100%,
+    1% 98%, 0% 78%, 3% 56%, 0% 32%, 2% 14%
+  );
+}
+
+/* Interactive Dog-Ear Flip Corner */
+.dog-ear-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 54px;
+  height: 54px;
+  z-index: 12;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: linear-gradient(135deg, transparent 48%, rgba(145, 114, 78, 0.18) 50%, #efe3cc 52%, #e2d0b1 100%);
+  border-top-left-radius: 9px;
+  box-shadow: -3px -3px 8px rgba(52, 34, 18, 0.1);
+  transition: width 0.22s ease, height 0.22s ease, box-shadow 0.22s ease;
+}
+.dog-ear-btn:hover {
+  width: 66px;
+  height: 66px;
+  box-shadow: -5px -5px 12px rgba(52, 34, 18, 0.18);
+}
+
+.drawer-backdrop {
+  background: rgba(28, 18, 12, 0.38);
+  backdrop-filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

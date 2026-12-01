@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'pressed_botanical_apology_v4';
+  const STORAGE_KEY = 'pressed_botanical_apology_v5';
 
   // Spacious two-sided default letter split comfortably across Front (Page I) & Back (Page II)
   const DEFAULT_STATE = {
@@ -16,7 +16,7 @@
     ].join('\n\n'),
     bodyBack: [
       "Looking back, na realize naho na I let my frustration get the better of me instead of just listening to you and handling it calmly. I wasn't patient and understanding sa imo side bab. Wholeheartedly, I realize na sala to naho tanan and wala jyd kay sala ato. You even made time bisan unsa ka ka busy para mag date ta, nya sa ka baga sa ako nawong ni reklamo pa ko na wala na kay time sa akoa.",
-      "Magpaubos ko sa akong kaugalingon, unta mapasaylo pa ko nimo. Moving forward bab, I'll do my best to change and be a more respectful and understanding bf, if you give me a chance to prove it. You don't have to rush and say na okay na tanan. Take your time, and whenever you're ready na to speak to me, naa ra ko."
+      "Unta mapasaylo pa ko nimo. Moving forward bab, I'll do my best to change and be a more respectful and understanding bf, if you give me a chance to prove it. You don't have to rush and say na okay na tanan. Take your time, and whenever you're ready na to speak to me, naa ra ko."
     ].join('\n\n'),
     signoff: 'I love you always.',
     sender: 'Almer',

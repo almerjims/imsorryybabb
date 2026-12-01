@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'pressed_botanical_apology_v3';
+  const STORAGE_KEY = 'pressed_botanical_apology_v4';
 
   // Spacious two-sided default letter split comfortably across Front (Page I) & Back (Page II)
   const DEFAULT_STATE = {
@@ -20,7 +20,7 @@
     ].join('\n\n'),
     signoff: 'I love you always.',
     sender: 'Almer',
-    ps: 'P.S. I am picking up cake and your favorite food for you. Even if you still want to be a mad at me, atleast ma busog ka hehe',
+    ps: 'P.S. nag order ko og cake and your favorite food for you. Even if you still want to be a mad at me, atleast ma busog ka hehe',
     paper: 'cotton',
     ink: 'walnut',
     font: 'caveat',
@@ -274,10 +274,8 @@
   // ==========================================
   const bakedRecipientState = window.__BAKED_RECIPIENT_LETTER__ || null;
   const sharedFromUrl = decodeLetterFromHash(window.location.hash || window.location.search);
-  const isHostedRecipientDefault =
-    /\.github\.io$|\.netlify\.app$|\.vercel\.app$/i.test(window.location.hostname) &&
-    !/[?&]studio=1/.test(window.location.search);
-  const isSharedRecipientView = Boolean(bakedRecipientState || sharedFromUrl || isHostedRecipientDefault);
+  const isStudioMode = /[?&]studio=1/i.test(window.location.search);
+  const isSharedRecipientView = !isStudioMode;
 
   let state = { ...DEFAULT_STATE };
   if (bakedRecipientState) {
@@ -535,6 +533,10 @@
 
   if (isSharedRecipientView) {
     el.creatorControls.classList.add('hidden');
+    el.creatorControls.classList.remove('flex');
+  } else {
+    el.creatorControls.classList.remove('hidden');
+    el.creatorControls.classList.add('flex');
   }
 
   // ==========================================
@@ -959,14 +961,18 @@
   // ==========================================
   // PRINTABLE BOTANICAL QR GIFT TAG GENERATOR
   // ==========================================
+  function isStateModifiedFromDefault() {
+    return Object.keys(DEFAULT_STATE).some((k) => state[k] !== DEFAULT_STATE[k]);
+  }
+
   function getSuggestedShareUrl() {
     const baseUrl = window.location.href.split('#')[0].split('?')[0];
     const isLocal = /localhost|127\.0\.0\.1|^file:/i.test(baseUrl);
-    if (isLocal) {
-      return 'https://for-blanch-from-almer.netlify.app';
+    const publicBase = isLocal ? 'https://almerjims.github.io/imsorryybabb/' : baseUrl;
+    if (isStateModifiedFromDefault()) {
+      return `${publicBase}#l=${encodeLetterToHash(state)}`;
     }
-    const token = encodeLetterToHash(state);
-    return `${baseUrl}#l=${token}`;
+    return publicBase;
   }
 
   function renderQrGiftCard(targetUrl) {
